@@ -1,0 +1,9 @@
+{
+  "app_name": "KadumTecnico",
+  "display_name": "Kadum Técnico",
+  "description": "Kadum Técnico - consola de soporte remoto",
+  "android_id": "tech.kadum.tecnico",
+  "override-settings": {},
+  "default-settings": {},
+  "hard-settings": {}
+}

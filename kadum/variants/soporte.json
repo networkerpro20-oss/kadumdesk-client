@@ -1,0 +1,17 @@
+{
+  "app_name": "KadumSoporte",
+  "display_name": "Kadum Soporte",
+  "description": "Kadum Soporte - asistencia remota",
+  "android_id": "tech.kadum.soporte",
+  "override-settings": {
+    "approve-mode": "click",
+    "verification-method": "use-temporary-password"
+  },
+  "default-settings": {},
+  "hard-settings": {
+    "disable-settings": "Y",
+    "disable-installation": "Y",
+    "disable-account": "Y",
+    "disable-ab": "Y"
+  }
+}

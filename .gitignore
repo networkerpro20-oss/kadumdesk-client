@@ -60,3 +60,8 @@ flutter/web/
 /third_party/libdrmtap/
 # Local git worktrees
 .worktrees/
+
+# Kadum: marca aplicada en este checkout
+kadum/.applied
+!kadum/assets/**/*.png
+!kadum/assets/**/*.svg
