@@ -267,6 +267,15 @@ jobs:
           cargo install cargo-ndk --version ${{ env.CARGO_NDK_VERSION }} --locked
           ./flutter/ndk_arm64.sh
 
+      - name: Cache Gradle
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: kadum-gradle-${{ hashFiles('flutter/android/**/*.gradle', 'flutter/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: kadum-gradle-
+
       - name: Build apk
         shell: bash
         env:
@@ -282,7 +291,13 @@ jobs:
           cp ${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so $JNI/
           cp ./target/$TARGET/release/liblibrustdesk.so $JNI/librustdesk.so
           pushd flutter
-          flutter build apk --release --target-platform android-arm64 --split-per-abi
+          # Maven Central responde 429 a veces a los runners compartidos: reintenta con espera.
+          for i in 1 2 3 4; do
+            if flutter build apk --release --target-platform android-arm64 --split-per-abi; then break; fi
+            if [ $i -eq 4 ]; then exit 1; fi
+            echo "::warning::Intento $i falló; reintento en $((i * 90)) s"
+            sleep $((i * 90))
+          done
           popd
           mkdir -p unsigned
           mv flutter/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk unsigned/app.apk
