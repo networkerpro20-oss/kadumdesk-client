@@ -308,7 +308,7 @@ jobs:
           "$BT/zipalign" -p -f 4 unsigned/app.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$ANDROID_ALIAS" \
             --ks-pass env:ANDROID_KEY_STORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
-            --out "$OUT" "$RUNNER_TEMP/aligned.apk"
+            --v4-signing-enabled false --out "$OUT" "$RUNNER_TEMP/aligned.apk"
           rm -f "$KS"
           "$BT/apksigner" verify --print-certs "$OUT" | grep -i "SHA-256"
           sha256sum out/*
